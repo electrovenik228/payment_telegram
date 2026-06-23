@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram payment bot
+After=network.target
+
+[Service]
+Type=simple
+User=botuser
+WorkingDirectory=/opt/payment_bot
+EnvironmentFile=/opt/payment_bot/.env
+ExecStart=/opt/payment_bot/venv/bin/python -m bot.main
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
